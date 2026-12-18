@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОсОО «Home Security» — Комплексные системы безопасности и видеонаблюдения в Бишкеке</title>
+    <meta name="description" content="Профессиональный монтаж IP-видеонаблюдения, видеодомофонов, СКУД, охранной и пожарной сигнализации в Бишкеке и Чуйской области. ОсОО Home Security, ИНН 03009200910067.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#0B0F19',
+                            surface: '#111827',
+                            elevated: '#161F33',
+                            border: '#1F2937',
+                            accent: '#0EA5E9',
+                            emerald: '#10B981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Фоновая инженерная сетка */
+        .hero-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        /* Плавное появление секций */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Кастомный ползунок для калькулятора */
+        input[type="range"].custom-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 9999px;
+            background: #1F2937;
+            outline: none;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0EA5E9;
+            border: 3px solid #0B0F19;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.4);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        /* Аккордеон FAQ */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+        /* Стили вкладок решений */
+        .tab-btn.active {
+            background-color: #0EA5E9;
+            color: #FFFFFF;
+            border-color: #0EA5E9;
+            box-shadow: 0 8px 24px -6px rgba(14, 165, 233, 0.45);
+        }
+        /* Выделение радио/чекбоксов в калькуляторе */
+        .calc-option input:checked + .option-card {
+            border-color: #0EA5E9;
+            background-color: rgba(14, 165, 233, 0.1);
+        }
+        .calc-check input:checked + .check-card {
+            border-color: #10B981;
+            background-color: rgba(16, 185, 129, 0.08);
+        }
+        .calc-check input:checked + .check-card .check-box {
+            background-color: #10B981;
+            border-color: #10B981;
+            color: #0B0F19;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white overflow-x-hidden">
+
+    <!-- 1. ЛИПКАЯ ШАПКА (STICKY HEADER) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-accent/20 to-brand-emerald/20 border border-brand-accent/40 flex items-center justify-center group-hover:border-brand-accent transition-colors">
+                        <!-- Векторный логотип: щит + объектив камеры -->
+                        <svg class="w-6 h-6 text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <circle cx="12" cy="11" r="3" class="stroke-brand-emerald"/>
+                            <circle cx="12" cy="11" r="1" fill="#10B981" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-display font-extrabold text-base sm:text-lg tracking-wide text-white">HOME SECURITY</div>
+                        <div class="text-[10px] sm:text-[11px] font-medium text-slate-400 tracking-wider uppercase">ОсОО • Бишкек</div>
+                    </div>
+                </a>
+
+                <!-- Навигация (Desktop) -->
+                <nav class="hidden xl:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#services" class="hover:text-brand-accent transition-colors">Услуги</a>
+                    <a href="#solutions" class="hover:text-brand-accent transition-colors">Решения</a>
+                    <a href="#calculator" class="hover:text-brand-accent transition-colors">Калькулятор</a>
+                    <a href="#about" class="hover:text-brand-accent transition-colors">О компании</a>
+                    <a href="#faq" class="hover:text-brand-accent transition-colors">FAQ</a>
+                    <a href="#contacts" class="hover:text-brand-accent transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Телефон и CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:+996551828191" class="hidden md:flex items-center gap-2 text-sm font-semibold text-white hover:text-brand-accent transition-colors mr-1">
+                        <svg class="w-4 h-4 text-brand-emerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        +996 551 82 81 91
+                    </a>
+                    <a href="#contacts" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-brand-accent hover:bg-sky-400 text-white text-sm font-semibold transition-all shadow-lg shadow-brand-accent/20">
+                        Заказать звонок
+                    </a>
+                    <!-- Мобильное меню (бургер) -->
+                    <button id="mobile-menu-btn" aria-label="Открыть меню" class="xl:hidden p-2.5 rounded-xl bg-brand-surface border border-brand-border text-slate-200 hover:text-white">
+                        <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-brand-surface border-b border-brand-border px-4 pt-2 pb-6 space-y-1">
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-brand-elevated font-medium">Услуги</a>
+            <a href="#solutions" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-brand-elevated font-medium">Решения</a>
+            <a href="#calculator" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-brand-elevated font-medium">Калькулятор</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-brand-elevated font-medium">О компании</a>
+            <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-brand-elevated font-medium">FAQ</a>
+            <a href="#contacts" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-brand-elevated font-medium">Контакты</a>
+            <div class="pt-3 border-t border-brand-border mt-3 flex flex-col gap-2">
+                <a href="tel:+996551828191" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-elevated text-white font-semibold">
+                    +996 551 82 81 91
+                </a>
+                <a href="https://wa.me/996551828191" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-brand-emerald text-white font-semibold">
+                    Написать в WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO SECTION) -->
+    <section class="relative pt-32 pb-16 lg:pt-44 lg:pb-24 overflow-hidden hero-grid">
+        <!-- Фоновые акценты -->
+        <div class="absolute top-16 -left-32 w-96 h-96 bg-brand-accent/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 -right-24 w-96 h-96 bg-brand-emerald/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-surface border border-brand-border text-xs sm:text-sm font-medium text-brand-emerald mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-emerald animate-pulse"></span>
+                    <span>ОсОО «Home Security» • ИНН 03009200910067</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+                    Комплексные системы безопасности и видеонаблюдения в <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-emerald">Бишкеке</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-9 max-w-2xl">
+                    Проектирование, поставка и профессиональный монтаж IP-видеонаблюдения, видеодомофонов, систем контроля доступа (СКУД) и охранно-пожарных сигнализаций под ключ с официальным договором и гарантией.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#calculator" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-brand-accent hover:bg-sky-400 text-white font-bold text-base shadow-lg shadow-brand-accent/25 transition-all hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <span>Рассчитать стоимость</span>
+                    </a>
+                    <a href="https://wa.me/996551828191?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B%20%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B8." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-brand-emerald/15 hover:bg-brand-emerald text-brand-emerald hover:text-white border border-brand-emerald/40 font-bold text-base transition-all hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.42zM12.07 21.84a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                        <span>Написать в WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Полоса показателей доверия -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14 pt-8 border-t border-brand-border">
+                <div class="bg-brand-surface/80 border border-brand-border rounded-2xl p-5">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">С 2009 года</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Официально основана в КР</div>
+                </div>
+                <div class="bg-brand-surface/80 border border-brand-border rounded-2xl p-5">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-accent">Под ключ</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Проект, монтаж, сервис</div>
+                </div>
+                <div class="bg-brand-surface/80 border border-brand-border rounded-2xl p-5">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-emerald">Гарантия</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">На оборудование и работы</div>
+                </div>
+                <div class="bg-brand-surface/80 border border-brand-border rounded-2xl p-5">
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">Бишкек и КР</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Оперативный выезд на объект</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. УСЛУГИ (#services) -->
+    <section id="services" class="py-20 lg:py-28 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-14 reveal">
+                <span class="text-brand-accent text-sm font-bold tracking-wider uppercase">Направления работы</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Наши услуги</h2>
+                <p class="text-slate-400">Полный спектр инженерных решений для защиты жилой, коммерческой и производственной недвижимости.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Услуга 1 -->
+                <article class="group bg-brand-surface hover:bg-brand-elevated border border-brand-border hover:border-brand-accent/50 rounded-3xl p-7 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">IP-видеонаблюдение</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Установка цифровых камер высокого разрешения для дома, офиса, склада и подъездов. Настройка ночной съёмки, записи звука и онлайн-просмотра со смартфона.
+                    </p>
+                </article>
+
+                <!-- Услуга 2 -->
+                <article class="group bg-brand-surface hover:bg-brand-elevated border border-brand-border hover:border-brand-emerald/50 rounded-3xl p-7 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Видеодомофоны и умные замки</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Монтаж IP-вызывных панелей, мониторов с переадресацией вызова на телефон, электромеханических и электромагнитных замков с открытием по карте или коду.
+                    </p>
+                </article>
+
+                <!-- Услуга 3 -->
+                <article class="group bg-brand-surface hover:bg-brand-elevated border border-brand-border hover:border-brand-accent/50 rounded-3xl p-7 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Контроль доступа (СКУД) и турникеты</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Разграничение доступа сотрудников и посетителей по картам, отпечаткам пальцев или Face ID. Учёт рабочего времени, установка турникетов и шлагбаумов.
+                    </p>
+                </article>
+
+                <!-- Услуга 4 -->
+                <article class="group bg-brand-surface hover:bg-brand-elevated border border-brand-border hover:border-brand-emerald/50 rounded-3xl p-7 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Охранная и пожарная сигнализация</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Проводные и беспроводные датчики движения, открытия, дыма и температуры. Мгновенные push-уведомления и SMS при срабатывании тревоги, резервное питание.
+                    </p>
+                </article>
+
+                <!-- Услуга 5 -->
+                <article class="group bg-brand-surface hover:bg-brand-elevated border border-brand-border hover:border-brand-accent/50 rounded-3xl p-7 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Проектирование и прокладка СКС</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Разработка схем слаботочных систем, аккуратная прокладка кабельных трасс в гофре или кабель-каналах, сборка и маркировка серверных и коммутационных шкафов.
+                    </p>
+                </article>
+
+                <!-- Услуга 6 -->
+                <article class="group bg-brand-surface hover:bg-brand-elevated border border-brand-border hover:border-brand-emerald/50 rounded-3xl p-7 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2.5">Техническое обслуживание и модернизация</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Диагностика неисправностей, замена старых аналоговых камер на IP, восстановление архивов, плановая профилактика и сервисное сопровождение объектов по договору.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ГОТОВЫЕ ПАКЕТЫ РЕШЕНИЙ (#solutions) -->
+    <section id="solutions" class="py-20 lg:py-28 bg-brand-surface/40 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-brand-emerald text-sm font-bold tracking-wider uppercase">Готовые комплекты</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Популярные решения под ключ</h2>
+                <p class="text-slate-400">Цены указаны ориентировочно (с оборудованием и базовым монтажом). Итоговая стоимость фиксируется в смете после осмотра объекта.</p>
+            </div>
+
+            <!-- Вкладки фильтрации -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button class="tab-btn active px-6 py-3 rounded-xl border border-brand-border bg-brand-surface text-slate-200 text-sm font-semibold transition-all" data-tab="home">
+                    Для дома и квартиры
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-xl border border-brand-border bg-brand-surface text-slate-200 text-sm font-semibold transition-all hover:border-brand-accent/50" data-tab="business">
+                    Для бизнеса и офиса
+                </button>
+                <button class="tab-btn px-6 py-3 rounded-xl border border-brand-border bg-brand-surface text-slate-200 text-sm font-semibold transition-all hover:border-brand-accent/50" data-tab="warehouse">
+                    Для склада и производства
+                </button>
+            </div>
+
+            <!-- Контейнер для карточек пакетов (рендерится через JS) -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <!-- Заполняется динамически -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР (#calculator) -->
+    <section id="calculator" class="py-20 lg:py-28 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12 reveal">
+                <span class="text-brand-accent text-sm font-bold tracking-wider uppercase">Онлайн-калькулятор</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">Рассчитайте предварительную стоимость</h2>
+                <p class="text-slate-400">Укажите параметры вашего объекта и сразу отправьте готовый расчёт нашему инженеру в WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Параметры калькулятора -->
+                <div class="lg:col-span-7 bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-8 space-y-8 reveal">
+                    <!-- 1. Тип объекта -->
+                    <div>
+                        <label class="block text-sm font-bold text-white uppercase tracking-wider mb-3">1. Тип объекта</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcObject" value="Квартира" data-mult="1" class="hidden" checked>
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all hover:border-slate-500">
+                                    <div class="text-sm font-semibold text-white">Квартира</div>
+                                </div>
+                            </label>
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcObject" value="Частный дом" data-mult="1.15" class="hidden">
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all hover:border-slate-500">
+                                    <div class="text-sm font-semibold text-white">Частный дом</div>
+                                </div>
+                            </label>
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcObject" value="Офис / магазин" data-mult="1.2" class="hidden">
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all hover:border-slate-500">
+                                    <div class="text-sm font-semibold text-white">Офис / магазин</div>
+                                </div>
+                            </label>
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcObject" value="Склад / объект" data-mult="1.35" class="hidden">
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all hover:border-slate-500">
+                                    <div class="text-sm font-semibold text-white">Склад / объект</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Количество камер -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <label for="camera-slider" class="text-sm font-bold text-white uppercase tracking-wider">2. Количество IP-камер</label>
+                            <span class="px-3.5 py-1 rounded-lg bg-brand-accent/15 border border-brand-accent/40 text-brand-accent font-display font-extrabold text-lg" id="camera-count-label">4 шт.</span>
+                        </div>
+                        <input type="range" id="camera-slider" min="1" max="32" value="4" class="w-full custom-slider">
+                        <div class="flex justify-between text-xs text-slate-500 mt-2">
+                            <span>1 камера</span>
+                            <span>8</span>
+                            <span>16</span>
+                            <span>24</span>
+                            <span>32 камеры</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Глубина видеоархива -->
+                    <div>
+                        <label class="block text-sm font-bold text-white uppercase tracking-wider mb-3">3. Хранение видеоархива</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcArchive" value="7 дней" data-cost="4500" class="hidden">
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all">
+                                    <div class="text-sm font-bold text-white">7 дней</div>
+                                    <div class="text-[11px] text-slate-400">HDD 1 ТБ</div>
+                                </div>
+                            </label>
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcArchive" value="14 дней" data-cost="7500" class="hidden" checked>
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all">
+                                    <div class="text-sm font-bold text-white">14 дней</div>
+                                    <div class="text-[11px] text-slate-400">HDD 2–4 ТБ</div>
+                                </div>
+                            </label>
+                            <label class="calc-option cursor-pointer">
+                                <input type="radio" name="calcArchive" value="30 дней" data-cost="13500" class="hidden">
+                                <div class="option-card p-3.5 rounded-xl border border-brand-border bg-brand-bg text-center transition-all">
+                                    <div class="text-sm font-bold text-white">30 дней</div>
+                                    <div class="text-[11px] text-slate-400">HDD 4–8 ТБ</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 4. Дополнительные опции -->
+                    <div>
+                        <label class="block text-sm font-bold text-white uppercase tracking-wider mb-3">4. Дополнительные опции</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="calc-check cursor-pointer">
+                                <input type="checkbox" class="calc-extra hidden" data-name="Удалённый доступ со смартфона" data-cost="2000" checked>
+                                <div class="check-card flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-bg transition-all">
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Удалённый доступ со смартфона</div>
+                                        <div class="text-xs text-slate-400">+ 2 000 сом</div>
+                                    </div>
+                                    <div class="check-box w-5 h-5 rounded border border-slate-600 flex items-center justify-center text-xs shrink-0 ml-2">✓</div>
+                                </div>
+                            </label>
+                            <label class="calc-check cursor-pointer">
+                                <input type="checkbox" class="calc-extra hidden" data-name="Уличный монтаж / погодозащита" data-cost="3500">
+                                <div class="check-card flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-bg transition-all">
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Уличный монтаж / погодозащита</div>
+                                        <div class="text-xs text-slate-400">+ 3 500 сом</div>
+                                    </div>
+                                    <div class="check-box w-5 h-5 rounded border border-slate-600 flex items-center justify-center text-xs shrink-0 ml-2">✓</div>
+                                </div>
+                            </label>
+                            <label class="calc-check cursor-pointer">
+                                <input type="checkbox" class="calc-extra hidden" data-name="Домофон / электрозамок" data-cost="14000">
+                                <div class="check-card flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-bg transition-all">
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Домофон / электрозамок</div>
+                                        <div class="text-xs text-slate-400">+ 14 000 сом</div>
+                                    </div>
+                                    <div class="check-box w-5 h-5 rounded border border-slate-600 flex items-center justify-center text-xs shrink-0 ml-2">✓</div>
+                                </div>
+                            </label>
+                            <label class="calc-check cursor-pointer">
+                                <input type="checkbox" class="calc-extra hidden" data-name="Сервисное обслуживание" data-cost="3000">
+                                <div class="check-card flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-bg transition-all">
+                                    <div>
+                                        <div class="text-sm font-semibold text-white">Сервисное обслуживание</div>
+                                        <div class="text-xs text-slate-400">+ 3 000 сом / мес</div>
+                                    </div>
+                                    <div class="check-box w-5 h-5 rounded border border-slate-600 flex items-center justify-center text-xs shrink-0 ml-2">✓</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Итоговая смета -->
+                <div class="lg:col-span-5 bg-brand-elevated border border-brand-accent/30 rounded-3xl p-6 sm:p-8 shadow-2xl sticky top-28 reveal">
+                    <h3 class="font-display text-xl font-bold text-white mb-5">Сводка расчёта</h3>
+                    
+                    <div class="space-y-3 text-sm pb-5 border-b border-brand-border">
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Объект:</span>
+                            <span class="text-white font-semibold" id="sum-object">Квартира</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Оборудование + монтаж камер:</span>
+                            <span class="text-white font-semibold" id="sum-cameras">0 сом</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Видеорегистратор и архив:</span>
+                            <span class="text-white font-semibold" id="sum-archive">0 сом</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-400">Дополнительные опции:</span>
+                            <span class="text-white font-semibold" id="sum-extras">0 сом</span>
+                        </div>
+                    </div>
+
+                    <div class="py-6">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Итого ориентировочно:</div>
+                        <div class="font-display text-4xl font-extrabold text-white" id="sum-total">0 сом</div>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                            Предварительный расчёт, точная смета после осмотра объекта инженером в Бишкеке.
+                        </p>
+                    </div>
+
+                    <a id="calc-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-brand-emerald hover:bg-emerald-400 text-white font-bold text-base shadow-lg shadow-brand-emerald/25 transition-all flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.42zM12.07 21.84a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                        <span>Отправить расчёт в WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. О КОМПАНИИ И ЭТАПЫ РАБОТЫ (#about) -->
+    <section id="about" class="py-20 lg:py-28 bg-brand-surface/40 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
+                <div class="lg:col-span-7 reveal">
+                    <span class="text-brand-emerald text-sm font-bold tracking-wider uppercase">О компании</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-5">ОсОО «Home Security» — надёжный партнёр с 2009 года</h2>
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Мы специализируемся на создании надёжных систем безопасности для частных клиентов и корпоративного сектора в Бишкеке и Чуйской области. За годы работы мы выстроили строгие стандарты монтажа: аккуратная прокладка кабеля, сертифицированное оборудование и прозрачное ценообразование.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Все работы выполняются официально на основании договора с юридическим лицом <strong class="text-white">ОсОО «Home Security» (ИНН 03009200910067)</strong>. Для бизнеса доступен безналичный расчёт с полным пакетом закрывающих документов (счёт-фактура, акт выполненных работ).
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-xl bg-brand-bg border border-brand-border text-sm text-slate-200">✓ Официальный договор</span>
+                        <span class="px-4 py-2 rounded-xl bg-brand-bg border border-brand-border text-sm text-slate-200">✓ Безналичный расчёт для ОсОО и ИП</span>
+                        <span class="px-4 py-2 rounded-xl bg-brand-bg border border-brand-border text-sm text-slate-200">✓ Сертифицированный монтаж</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 reveal">
+                    <div class="bg-brand-surface border border-brand-border rounded-3xl p-7">
+                        <h3 class="text-lg font-bold text-white mb-5">Ключевые реквизиты</h3>
+                        <dl class="space-y-4 text-sm">
+                            <div class="flex justify-between gap-4 border-b border-brand-border pb-3">
+                                <dt class="text-slate-400">Наименование</dt>
+                                <dd class="text-white font-semibold text-right">ОсОО «Home Security»</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-brand-border pb-3">
+                                <dt class="text-slate-400">ИНН</dt>
+                                <dd class="text-brand-emerald font-mono font-bold">03009200910067</dd>
+                            </div>
+                            <div class="flex justify-between gap-4 border-b border-brand-border pb-3">
+                                <dt class="text-slate-400">Фактический адрес</dt>
+                                <dd class="text-white text-right">5-й микрорайон, 56а, Бишкек</dd>
+                            </div>
+                            <div class="flex justify-between gap-4">
+                                <dt class="text-slate-400">Юридический адрес</dt>
+                                <dd class="text-white text-right">ул. Кулатова, 1а, Бишкек</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 этапа работы -->
+            <div class="reveal">
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white text-center mb-10">Как мы работаем</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-brand-surface border border-brand-border rounded-2xl p-6 relative">
+                        <div class="font-display text-4xl font-extrabold text-brand-accent/25 mb-3">01</div>
+                        <h4 class="font-bold text-white mb-2">Заявка и консультация</h4>
+                        <p class="text-sm text-slate-400">Уточняем задачи объекта по телефону или в WhatsApp и подбираем оптимальное решение.</p>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-2xl p-6 relative">
+                        <div class="font-display text-4xl font-extrabold text-brand-accent/25 mb-3">02</div>
+                        <h4 class="font-bold text-white mb-2">Выезд инженера и смета</h4>
+                        <p class="text-sm text-slate-400">Осматриваем объект в Бишкеке, выбираем углы обзора камер и формируем точную смету.</p>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-2xl p-6 relative">
+                        <div class="font-display text-4xl font-extrabold text-brand-emerald/25 mb-3">03</div>
+                        <h4 class="font-bold text-white mb-2">Аккуратный монтаж и настройка</h4>
+                        <p class="text-sm text-slate-400">Прокладываем кабель, устанавливаем оборудование и настраиваем удалённый доступ.</p>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-2xl p-6 relative">
+                        <div class="font-display text-4xl font-extrabold text-brand-emerald/25 mb-3">04</div>
+                        <h4 class="font-bold text-white mb-2">Обучение, сдача и гарантия</h4>
+                        <p class="text-sm text-slate-400">Показываем, как пользоваться системой с телефона, подписываем акт и даём гарантию.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ АККОРДЕОН (#faq) -->
+    <section id="faq" class="py-20 lg:py-28 border-t border-brand-border">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-brand-accent text-sm font-bold tracking-wider uppercase">Вопросы и ответы</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2">Частые вопросы клиентов</h2>
+            </div>
+
+            <div class="space-y-3 reveal">
+                <div class="faq-item bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                        <span class="font-bold text-white text-base sm:text-lg">Сколько длится монтаж системы видеонаблюдения?</span>
+                        <svg class="faq-chevron w-5 h-5 text-brand-accent shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-400 text-sm sm:text-base pb-6 leading-relaxed">
+                            Стандартный комплект на 2–4 камеры для квартиры или небольшого офиса устанавливается за 1 рабочий день (3–6 часов). Крупные объекты, частные дома и склады с протяжёнными кабельными трассами занимают от 2 до 5 дней.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                        <span class="font-bold text-white text-base sm:text-lg">Можно ли смотреть камеры с телефона?</span>
+                        <svg class="faq-chevron w-5 h-5 text-brand-accent shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-400 text-sm sm:text-base pb-6 leading-relaxed">
+                            Да, обязательно. Мы настраиваем бесплатное мобильное приложение на iOS и Android, а также программу для ПК. Вы сможете смотреть видео в реальном времени, просматривать архив и получать уведомления о движении из любой точки мира.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                        <span class="font-bold text-white text-base sm:text-lg">Работаете ли вы с юридическими лицами по перечислению?</span>
+                        <svg class="faq-chevron w-5 h-5 text-brand-accent shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-400 text-sm sm:text-base pb-6 leading-relaxed">
+                            Да, мы работаем как официальное ОсОО (ИНН 03009200910067). Принимаем оплату безналичным переводом через банк, заключаем договор и предоставляем все необходимые бухгалтерские документы (счёт на оплату, счёт-фактуру, акт выполненных работ).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                        <span class="font-bold text-white text-base sm:text-lg">Какая гарантия предоставляется на оборудование и работы?</span>
+                        <svg class="faq-chevron w-5 h-5 text-brand-accent shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-400 text-sm sm:text-base pb-6 leading-relaxed">
+                            Мы предоставляем официальную гарантию на монтажные работы и на всё установленное оборудование (от 12 до 24 месяцев в зависимости от бренда). Также осуществляем послегарантийное сервисное обслуживание.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-brand-surface border border-brand-border rounded-2xl overflow-hidden">
+                    <button class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                        <span class="font-bold text-white text-base sm:text-lg">Есть ли выезд за пределы Бишкека?</span>
+                        <svg class="faq-chevron w-5 h-5 text-brand-accent shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-slate-400 text-sm sm:text-base pb-6 leading-relaxed">
+                            Да, наши инженеры выезжают по всему Бишкеку, в пригороды и по Чуйской области (Кант, Токмок, Кара-Балта, Сокулук, Беловодское и др.). Для крупных объектов возможен выезд в регионы Кыргызстана по согласованию.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. КОНТАКТЫ И ФОРМА ОБРАТНОГО ЗВОНКА (#contacts) -->
+    <section id="contacts" class="py-20 lg:py-28 bg-brand-surface/40 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Левая колонка: Реквизиты и контакты -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <div>
+                        <span class="text-brand-emerald text-sm font-bold tracking-wider uppercase">Контакты</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">Свяжитесь с нами</h2>
+                        <p class="text-slate-400">Готовы проконсультировать по оборудованию и запланировать выезд инженера на ваш объект.</p>
+                    </div>
+
+                    <div class="space-y-4 bg-brand-surface border border-brand-border rounded-3xl p-6">
+                        <a href="tel:+996551828191" class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center shrink-0 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Телефон / WhatsApp</div>
+                                <div class="text-lg font-bold text-white group-hover:text-brand-accent transition-colors">+996 551 82 81 91</div>
+                            </div>
+                        </a>
+
+                        <div class="flex items-start gap-4 pt-3 border-t border-brand-border">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div class="space-y-1 text-sm">
+                                <div class="text-xs text-slate-400">Фактический адрес</div>
+                                <div class="text-white font-semibold">5-й микрорайон, 56а, Бишкек</div>
+                                <div class="text-xs text-slate-400 pt-1">Юридический адрес</div>
+                                <div class="text-slate-300">ул. Кулатова, 1а, Бишкек</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 pt-3 border-t border-brand-border">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-accent/10 text-brand-accent flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div class="text-sm">
+                                <div class="text-xs text-slate-400">График работы</div>
+                                <div class="text-white font-semibold">Пн–Сб: 09:00 – 19:00</div>
+                                <div class="text-slate-400 text-xs mt-0.5">Выезд инженера по Бишкеку и Чуйской области</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-brand-border text-xs text-slate-400 flex justify-between">
+                            <span>ОсОО «Home Security»</span>
+                            <span class="font-mono text-slate-300">ИНН: 03009200910067</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/996551828191" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-brand-emerald hover:bg-emerald-400 text-white font-bold text-base shadow-lg shadow-brand-emerald/20 transition-all flex items-center justify-center gap-2.5">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.42zM12.07 21.84a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                        <span>Открыть чат в WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Правая колонка: Форма заявки -->
+                <div class="lg:col-span-7 bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-10 shadow-2xl reveal">
+                    <h3 class="font-display text-2xl font-bold text-white mb-2">Заказать обратный звонок</h3>
+                    <p class="text-sm text-slate-400 mb-6">Оставьте заявку — мы перезвоним и ответим на все вопросы по стоимости и срокам монтажа.</p>
+
+                    <form id="callback-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cb-name" class="block text-sm font-medium text-slate-300 mb-1.5">Ваше имя</label>
+                                <input type="text" id="cb-name" required placeholder="Например, Тимур" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-border text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors">
+                            </div>
+                            <div>
+                                <label for="cb-phone" class="block text-sm font-medium text-slate-300 mb-1.5">Телефон / WhatsApp</label>
+                                <input type="tel" id="cb-phone" required placeholder="+996 555 00 00 00" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-border text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cb-type" class="block text-sm font-medium text-slate-300 mb-1.5">Тип объекта</label>
+                            <select id="cb-type" class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-border text-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors">
+                                <option value="Квартира">Квартира</option>
+                                <option value="Частный дом">Частный дом</option>
+                                <option value="Офис / магазин">Офис / магазин</option>
+                                <option value="Склад / производство">Склад / производство</option>
+                                <option value="Другое">Другое</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cb-comment" class="block text-sm font-medium text-slate-300 mb-1.5">Комментарий или выбранный пакет</label>
+                            <textarea id="cb-comment" rows="3" placeholder="Опишите задачу, количество камер или адрес объекта..." class="w-full px-4 py-3.5 rounded-xl bg-brand-bg border border-brand-border text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-accent hover:bg-sky-400 text-white font-bold text-base shadow-lg shadow-brand-accent/25 transition-all">
+                            Отправить заявку
+                        </button>
+                    </form>
+
+                    <!-- Уведомление об успешной отправке с кнопкой в WhatsApp -->
+                    <div id="cb-success" class="hidden mt-6 p-5 rounded-2xl bg-brand-emerald/15 border border-brand-emerald/40">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <div class="w-full">
+                                <h4 class="font-bold text-white">Заявка сформирована!</h4>
+                                <p class="text-sm text-slate-300 mt-1 mb-4">Чтобы ваш запрос мгновенно получил наш инженер, отправьте его одним нажатием в WhatsApp:</p>
+                                <a id="cb-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-emerald hover:bg-emerald-400 text-white font-bold text-sm transition-all">
+                                    Отправить заявку в WhatsApp (+996 551 82 81 91)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. ПОДВАЛ (FOOTER) -->
+    <footer class="py-10 bg-brand-bg border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-display font-bold text-white">ОсОО «Home Security»</div>
+                <div class="text-xs text-slate-400 mt-1">© 2026 ОсОО «Home Security». Все права защищены. ИНН 03009200910067</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                <a href="#solutions" class="hover:text-white transition-colors">Решения</a>
+                <a href="#calculator" class="hover:text-white transition-colors">Калькулятор</a>
+                <a href="#about" class="hover:text-white transition-colors">О компании</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка WhatsApp -->
+    <a href="https://wa.me/996551828191" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-brand-emerald hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xl shadow-brand-emerald/40 transition-transform hover:scale-110">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.5h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.42zM12.07 21.84a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.24c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.98c0 5.45-4.43 9.87-9.88 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+    </a>
+
+    <!-- VANILLA JS ЛОГИКА -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const WA_PHONE = '996551828191';
+
+            // 1. Мобильное меню
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const burgerIcon = document.getElementById('burger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                burgerIcon.classList.toggle('hidden', !isHidden);
+                closeIcon.classList.toggle('hidden', isHidden);
+            }
+            mobileBtn.addEventListener('click', toggleMenu);
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                });
+            });
+
+            // 2. Анимации появления при прокрутке
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 3. Данные готовых пакетов решений (#solutions)
+            const packagesData = {
+                home: [
+                    {
+                        title: 'Квартира «Базовый»',
+                        price: 'ориентировочно, от 24 000 сом',
+                        badge: '',
+                        features: [
+                            '2 IP-камеры Full HD для прихожей / площадки',
+                            'Видеорегистратор и HDD для архива 7–14 дней',
+                            'Удалённый доступ со смартфона (iOS / Android)',
+                            'Аккуратный монтаж и настройка под ключ'
+                        ]
+                    },
+                    {
+                        title: 'Частный дом «Оптимальный»',
+                        price: 'ориентировочно, от 48 000 сом',
+                        badge: 'Популярный',
+                        features: [
+                            '4 уличные IP-камеры с ночной съёмкой (IP67)',
+                            'Видеорегистратор PoE + жёсткий диск 2 ТБ',
+                            'Уведомления о движении на телефон',
+                            'Погодозащищённый монтаж и гарантия'
+                        ]
+                    },
+                    {
+                        title: 'Дом «Полная защита»',
+                        price: 'ориентировочно, от 79 000 сом',
+                        badge: '',
+                        features: [
+                            '6 уличных камер + видеодомофон с замком',
+                            'Охранная сигнализация (датчики движения и дверей)',
+                            'Архив до 30 дней и резервное питание',
+                            'Профессиональная настройка и обучение'
+                        ]
+                    }
+                ],
+                business: [
+                    {
+                        title: 'Магазин / Кофейня',
+                        price: 'ориентировочно, от 42 000 сом',
+                        badge: '',
+                        features: [
+                            '4 IP-камеры (контроль кассы, зала и входа)',
+                            'Запись звука в зоне расчёта с клиентами',
+                            'Онлайн-просмотр для руководителя с телефона',
+                            'Договор и безналичный расчёт'
+                        ]
+                    },
+                    {
+                        title: 'Офис «Бизнес»',
+                        price: 'ориентировочно, от 74 000 сом',
+                        badge: 'Хит для бизнеса',
+                        features: [
+                            '6–8 IP-камер высокого разрешения',
+                            'СКУД на входную дверь (карты / код)',
+                            'Архив 14–30 дней, монтаж в кабель-каналах',
+                            'Полный пакет документов для бухгалтерии'
+                        ]
+                    },
+                    {
+                        title: 'Офисный центр / Клиника',
+                        price: 'ориентировочно, от 125 000 сом',
+                        badge: '',
+                        features: [
+                            '12+ IP-камер с аналитикой и Face ID',
+                            'Многоточечный СКУД и учёт рабочего времени',
+                            'Пожарная сигнализация и оповещение',
+                            'Приоритетное сервисное обслуживание'
+                        ]
+                    }
+                ],
+                warehouse: [
+                    {
+                        title: 'Склад «Стандарт»',
+                        price: 'ориентировочно, от 95 000 сом',
+                        badge: '',
+                        features: [
+                            '8 уличных и внутренних IP-камер (4 МП)',
+                            'Контроль ворот, зоны погрузки и периметра',
+                            'Серверный шкаф и PoE-коммутатор',
+                            'Архив записи 14–30 дней'
+                        ]
+                    },
+                    {
+                        title: 'Производство «Профи»',
+                        price: 'ориентировочно, от 175 000 сом',
+                        badge: 'Выгодно',
+                        features: [
+                            '16 IP-камер с мощной ИК-подсветкой',
+                            'Прокладка магистральных кабельных линий',
+                            'СКУД на проходную и турникет',
+                            'Закрывающие документы и гарантия'
+                        ]
+                    },
+                    {
+                        title: 'Крупный объект / База',
+                        price: 'ориентировочно, от 280 000 сом',
+                        badge: '',
+                        features: [
+                            '24–32+ IP-камер + оптоволоконные линии',
+                            'Интеграция с охранно-пожарной системой',
+                            'Пост охраны с выводом на несколько мониторов',
+                            'Персональный инженер и сервис по договору'
+                        ]
+                    }
+                ]
+            };
+
+            const packagesGrid = document.getElementById('packages-grid');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+
+            function renderPackages(category) {
+                const items = packagesData[category];
+                packagesGrid.innerHTML = items.map(pkg => `
+                    <div class="flex flex-col justify-between bg-brand-surface border ${pkg.badge ? 'border-brand-accent/60 shadow-xl shadow-brand-accent/10' : 'border-brand-border'} rounded-3xl p-7 relative">
+                        ${pkg.badge ? `<span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-brand-accent text-white text-xs font-bold">${pkg.badge}</span>` : ''}
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">${pkg.title}</h3>
+                            <div class="text-brand-emerald font-bold text-lg mb-6">${pkg.price}</div>
+                            <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                                ${pkg.features.map(f => `
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <button type="button" data-package="${pkg.title} (${pkg.price})" class="select-package-btn w-full py-3.5 rounded-xl bg-brand-elevated hover:bg-brand-accent text-white border border-brand-border hover:border-brand-accent font-semibold text-sm transition-all">
+                            Выбрать пакет
+                        </button>
+                    </div>
+                `).join('');
+
+                // Обработчик кнопки «Выбрать пакет» -> заполнение комментария в форме и скролл
+                document.querySelectorAll('.select-package-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pkgName = btn.getAttribute('data-package');
+                        const commentInput = document.getElementById('cb-comment');
+                        commentInput.value = `Интересует пакет: ${pkgName}`;
+                        document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+                        commentInput.focus();
+                    });
+                });
+            }
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderPackages(btn.getAttribute('data-tab'));
+                });
+            });
+            renderPackages('home');
+
+            // 4. Интерактивный калькулятор (#calculator)
+            const cameraSlider = document.getElementById('camera-slider');
+            const cameraCountLabel = document.getElementById('camera-count-label');
+            const sumObjectEl = document.getElementById('sum-object');
+            const sumCamerasEl = document.getElementById('sum-cameras');
+            const sumArchiveEl = document.getElementById('sum-archive');
+            const sumExtrasEl = document.getElementById('sum-extras');
+            const sumTotalEl = document.getElementById('sum-total');
+            const calcWaBtn = document.getElementById('calc-wa-btn');
+
+            function updateCalculator() {
+                const cameras = parseInt(cameraSlider.value, 10);
+                cameraCountLabel.textContent = `${cameras} шт.`;
+
+                const selectedObj = document.querySelector('input[name="calcObject"]:checked');
+                const objName = selectedObj.value;
+                const objMult = parseFloat(selectedObj.getAttribute('data-mult'));
+
+                const selectedArchive = document.querySelector('input[name="calcArchive"]:checked');
+                const archiveName = selectedArchive.value;
+                const archiveCost = parseInt(selectedArchive.getAttribute('data-cost'), 10);
+
+                // Базовая стоимость 1 камеры (IP-камера + кабель + монтаж) ~ 6 500 сом
+                const camerasCost = Math.round((cameras * 6500 * objMult) / 500) * 500;
+
+                let extrasCost = 0;
+                const extraNames = [];
+                document.querySelectorAll('.calc-extra:checked').forEach(cb => {
+                    extrasCost += parseInt(cb.getAttribute('data-cost'), 10);
+                    extraNames.push(cb.getAttribute('data-name'));
+                });
+
+                const total = camerasCost + archiveCost + extrasCost;
+
+                sumObjectEl.textContent = objName;
+                sumCamerasEl.textContent = `${camerasCost.toLocaleString('ru-RU')} сом`;
+                sumArchiveEl.textContent = `${archiveCost.toLocaleString('ru-RU')} сом`;
+                sumExtrasEl.textContent = `${extrasCost.toLocaleString('ru-RU')} сом`;
+                sumTotalEl.textContent = `${total.toLocaleString('ru-RU')} сом`;
+
+                // Формирование ссылки WhatsApp
+                const extrasText = extraNames.length ? extraNames.join(', ') : 'без доп. опций';
+                const message = `Здравствуйте, ОсОО «Home Security»! Расчёт с сайта:\n• Объект: ${objName}\n• Камеры: ${cameras} шт.\n• Архив: ${archiveName}\n• Доп. опции: ${extrasText}\n• Предварительный итог: ${total.toLocaleString('ru-RU')} сом`;
+                calcWaBtn.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+            }
+
+            cameraSlider.addEventListener('input', updateCalculator);
+            document.querySelectorAll('input[name="calcObject"], input[name="calcArchive"], .calc-extra').forEach(el => {
+                el.addEventListener('change', updateCalculator);
+            });
+            updateCalculator();
+
+            // 5. Аккордеон FAQ
+            document.querySelectorAll('.faq-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const item = trigger.closest('.faq-item');
+                    const isOpen = item.classList.contains('open');
+                    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+
+            // 6. Форма обратного звонка
+            const cbForm = document.getElementById('callback-form');
+            const cbSuccess = document.getElementById('cb-success');
+            const cbWaLink = document.getElementById('cb-wa-link');
+
+            cbForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cb-name').value.trim();
+                const phone = document.getElementById('cb-phone').value.trim();
+                const type = document.getElementById('cb-type').value;
+                const comment = document.getElementById('cb-comment').value.trim();
+
+                const msg = `Здравствуйте, ОсОО «Home Security»! Новая заявка с сайта:\n• Имя: ${name}\n• Телефон: ${phone}\n• Тип объекта: ${type}${comment ? `\n• Комментарий: ${comment}` : ''}`;
+                cbWaLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+                cbSuccess.classList.remove('hidden');
+                cbSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>
